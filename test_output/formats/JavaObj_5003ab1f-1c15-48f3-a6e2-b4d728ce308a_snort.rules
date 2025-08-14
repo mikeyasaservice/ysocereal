@@ -1,0 +1,1 @@
+alert tcp any any -> any any (msg:"Detects Java serialized objects"; content:"|aced"; content:"|aced0005"; content:"java.lang.Runtime"; nocase; content:"ProcessBuilder"; nocase; content:"exec"; nocase; classtype:attempted-admin; sid:634927; rev:1;)

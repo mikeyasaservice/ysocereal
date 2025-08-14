@@ -1,0 +1,34 @@
+{
+  "alert": {
+    "description": "Detects Java serialized objects",
+    "id": "JavaObj_92896342-d855-41ca-aa36-9edffe6c5969",
+    "name": "Java Serialization Detection",
+    "severity": "high",
+    "tags": [
+      "deserialization",
+      "JavaObj"
+    ]
+  },
+  "query": {
+    "bool": {
+      "minimum_should_match": 1,
+      "should": [
+        {
+          "match_phrase": {
+            "message": "java.lang.Runtime"
+          }
+        },
+        {
+          "match_phrase": {
+            "message": "ProcessBuilder"
+          }
+        },
+        {
+          "match_phrase": {
+            "message": "test"
+          }
+        }
+      ]
+    }
+  }
+}

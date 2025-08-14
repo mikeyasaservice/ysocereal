@@ -1,0 +1,20 @@
+description: Detects .NET ViewState/LosFormatter serialization
+detection:
+  condition: keywords
+  keywords:
+  - System.Runtime
+  - ObjectStateFormatter
+  - System.Diagnostics.Process
+falsepositives:
+- Unknown
+id: NETViewState_fb2e0347-ce5c-4307-b79a-c8b5ddff7acf
+level: high
+logsource:
+  product: web
+  service: application
+references: []
+status: experimental
+tags:
+- deserialization
+- NETViewState
+title: .NET ViewState Detection

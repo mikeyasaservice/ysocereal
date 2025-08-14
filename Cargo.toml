@@ -1,0 +1,98 @@
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "plugins/yaml",
+    "plugins/java", 
+    "plugins/jndi",
+    "plugins/php",
+    "plugins/pickle",
+    "plugins/struts",
+    "plugins/spring",
+    "plugins/ruby_marshal"
+]
+
+[package]
+name = "ysocereal"
+version = "0.1.0"
+edition = "2021"
+authors = ["YsoCereal Contributors"]
+license = "Apache-2.0"
+description = "Extensible deserialization attack detection rule generator"
+repository = "https://github.com/yourusername/ysocereal"
+keywords = ["security", "deserialization", "detection", "yara", "sigma"]
+categories = ["command-line-utilities", "development-tools::testing"]
+
+[dependencies]
+# Core dependencies
+anyhow = "1.0"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+urlencoding = "2.1"
+
+# CLI
+clap = { version = "4.0", features = ["derive", "cargo"] }
+colored = "2.0"
+indicatif = "0.17"
+dialoguer = "0.11"
+
+# Pattern matching and regex
+regex = "1.10"
+aho-corasick = "1.0"
+
+# Encoding
+base64 = "0.21"
+flate2 = "1.0"
+hex = "0.4"
+
+# Parallel processing
+rayon = "1.8"
+tokio = { version = "1.35", features = ["full"] }
+
+# Plugin system
+libloading = "0.8"
+walkdir = "2.4"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Configuration
+toml = "0.8"
+config = "0.13"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.4"
+tempfile = "3.8"
+pretty_assertions = "1.4"
+
+[features]
+default = ["parallel", "async"]
+parallel = []
+async = []
+all-plugins = []
+
+[[bin]]
+name = "ysocereal"
+path = "src/main.rs"
+
+[lib]
+name = "ysocereal_core"
+path = "src/lib.rs"
+
+[package.metadata]
+workspace = true
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.bench]
+inherits = "release"
+

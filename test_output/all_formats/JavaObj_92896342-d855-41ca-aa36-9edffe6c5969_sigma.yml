@@ -1,0 +1,20 @@
+description: Detects Java serialized objects
+detection:
+  condition: keywords
+  keywords:
+  - java.lang.Runtime
+  - ProcessBuilder
+  - test
+falsepositives:
+- Unknown
+id: JavaObj_92896342-d855-41ca-aa36-9edffe6c5969
+level: high
+logsource:
+  product: web
+  service: application
+references: []
+status: experimental
+tags:
+- deserialization
+- JavaObj
+title: Java Serialization Detection

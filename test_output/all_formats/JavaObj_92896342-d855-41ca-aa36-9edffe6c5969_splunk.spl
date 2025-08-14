@@ -1,0 +1,4 @@
+search "java.lang.Runtime*" OR "ProcessBuilder*" OR "test*" | regex "acedaced0005"
+| eval alert_name="Java Serialization Detection" 
+| eval alert_description="Detects Java serialized objects" 
+| eval alert_severity="High" 
